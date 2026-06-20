@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What Else? - Rulebook</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .rulebook {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3.5em;
+            text-align: center;
+            background: linear-gradient(135deg, #f093fb, #f5576c, #fda085);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.2em;
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 40px;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.6em;
+            color: #5b21b6;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 3px solid #e9d5ff;
+        }
+
+        .section p, .section li {
+            font-size: 1.05em;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        .section ul, .section ol {
+            padding-left: 25px;
+            margin-top: 8px;
+        }
+
+        .section li {
+            margin-bottom: 8px;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #e0e7ff, #ede9fe);
+            border-radius: 16px;
+            padding: 20px 25px;
+            margin: 15px 0;
+            border-left: 5px solid #7c3aed;
+        }
+
+        .info-box h3 {
+            color: #5b21b6;
+            font-size: 1.1em;
+            margin-bottom: 6px;
+        }
+
+        .card-type {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9em;
+            margin-right: 8px;
+        }
+
+        .card-type.category {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .card-type.challenge {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .game-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat-box .number {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2em;
+            color: #be185d;
+        }
+
+        .stat-box .label {
+            font-size: 0.85em;
+            color: #6b7280;
+            font-weight: 600;
+        }
+
+        .example {
+            background: #fffbeb;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin: 12px 0;
+            border: 2px dashed #f59e0b;
+        }
+
+        .example strong {
+            color: #d97706;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .rulebook {
+                box-shadow: none;
+                border-radius: 0;
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="rulebook">
+        <h1 class="title">What Else?</h1>
+        <p class="subtitle">The category-naming card game that tests your creativity!</p>
+
+        <div class="game-stats">
+            <div class="stat-box">
+                <div class="number">2-4</div>
+                <div class="label">Players</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">10s</div>
+                <div class="label">Per Answer</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">20</div>
+                <div class="label">Points to Win</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">60</div>
+                <div class="label">Cards</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Overview</h2>
+            <p>In <strong>What Else?</strong>, players take turns naming things that belong to a category. Keep the answers coming or you're out! The last player standing each round scores a point. First to <strong>20 points</strong> wins the game!</p>
+        </div>
+
+        <div class="section">
+            <h2>Components</h2>
+            <ul>
+                <li><span class="card-type category">CATEGORY</span> 45 Category Cards &mdash; each with a topic to name things from</li>
+                <li><span class="card-type challenge">CHALLENGE</span> 15 Challenge Cards &mdash; modifiers that shake up the round</li>
+                <li>A timer (phone or sand timer &mdash; 10 seconds)</li>
+                <li>Pen and paper for scorekeeping</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Setup</h2>
+            <ol>
+                <li>Shuffle the <span class="card-type category">CATEGORY</span> deck and place it face-down in the center.</li>
+                <li>Shuffle the <span class="card-type challenge">CHALLENGE</span> deck and place it face-down next to the category deck.</li>
+                <li>Choose a starting player (youngest, tallest, last person to eat pizza &mdash; dealer's choice!).</li>
+                <li>Set up your timer for <strong>10 seconds</strong>.</li>
+                <li>Grab pen and paper to track scores.</li>
+            </ol>
+        </div>
+
+        <div class="section">
+            <h2>How to Play</h2>
+            <ol>
+                <li><strong>Draw a Category Card:</strong> The starting player flips the top Category Card and reads it aloud.</li>
+                <li><strong>Check for a Challenge:</strong> Before the round begins, the player to the left flips a Challenge Card. If it says "No Effect," play normally. Otherwise, apply the challenge to this round.</li>
+                <li><strong>Start Naming!</strong> Going clockwise, each player must name something that fits the category within <strong>10 seconds</strong>. The group judges whether the answer is valid.</li>
+                <li><strong>No Repeats:</strong> You cannot repeat an answer already given this round.</li>
+                <li><strong>Out!</strong> If a player can't answer in time, gives an invalid answer, or repeats an answer &mdash; they're out of the round.</li>
+                <li><strong>Last One Standing:</strong> The last player remaining in the round scores <strong>1 point</strong>.</li>
+                <li><strong>Next Round:</strong> The winner starts the next round by drawing a new Category Card.</li>
+            </ol>
+
+            <div class="example">
+                <strong>Example:</strong> Category is "Pizza Toppings." Player 1: "Pepperoni." Player 2: "Mushrooms." Player 3: "Pineapple." Player 4: "Uhh... olives!" Player 1: "Sausage." Player 2: *silence for 10 seconds* &mdash; OUT! Continue until one player remains.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Challenge Cards</h2>
+            <p>Challenge Cards add twists to each round. Here are the types:</p>
+            <div class="info-box">
+                <h3>Challenge Types</h3>
+                <ul>
+                    <li><strong>Speed Round (3s):</strong> Only 3 seconds per answer instead of 10!</li>
+                    <li><strong>Reverse:</strong> Play goes counter-clockwise this round.</li>
+                    <li><strong>Double Up:</strong> Each player must name TWO things on their turn.</li>
+                    <li><strong>Alphabetical:</strong> Answers must be in alphabetical order.</li>
+                    <li><strong>No Effect:</strong> Play the round normally &mdash; lucky break!</li>
+                    <li><strong>Steal:</strong> If you get out, you can "steal" back in by challenging another player to a 1v1 speed round.</li>
+                    <li><strong>Silent Round:</strong> No talking! Players must write answers and reveal simultaneously.</li>
+                    <li><strong>Double Points:</strong> This round is worth 2 points!</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Judging</h2>
+            <p>The other players judge whether an answer is valid. If there's a dispute:</p>
+            <ul>
+                <li>Majority rules &mdash; if most players agree it counts, it counts.</li>
+                <li>Be generous! Creative or funny answers that loosely fit should generally be accepted.</li>
+                <li>The spirit of the game is fun, not strict accuracy.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Winning the Game</h2>
+            <p>The first player to reach <strong>20 points</strong> wins! If multiple players reach 20 in the same round (due to Double Points), play a sudden-death tiebreaker round with no challenge card.</p>
+        </div>
+
+        <div class="section">
+            <h2>Tips for a Great Game</h2>
+            <ul>
+                <li>Keep the pace fast &mdash; the timer is your friend!</li>
+                <li>Don't overthink it &mdash; blurt out whatever comes to mind.</li>
+                <li>The "obvious" answers go first, so dig deep!</li>
+                <li>Challenge cards keep things unpredictable &mdash; embrace the chaos.</li>
+                <li>House rules are encouraged! Make it your own.</li>
+            </ul>
+        </div>
+
+        <div class="section" style="text-align: center; padding-top: 20px; border-top: 3px solid #e9d5ff;">
+            <p style="font-family: 'Fredoka One', cursive; font-size: 1.4em; color: #7c3aed;">Now shuffle up and play!</p>
+            <p style="color: #888; margin-top: 5px;">What Else? &copy; 2024</p>
+        </div>
+    </div>
+</body>
+</html>

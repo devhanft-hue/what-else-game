@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What Else? - Printable Cards</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #f3f4f6;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            text-align: center;
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #f093fb, #f5576c, #fda085);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+        }
+
+        .print-instructions {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 0.95em;
+        }
+
+        .section-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8em;
+            text-align: center;
+            margin: 40px 0 20px;
+            color: #1e40af;
+        }
+
+        .section-title.challenge {
+            color: #dc2626;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        .card {
+            width: 100%;
+            aspect-ratio: 2.5 / 3.5;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Category Card Styles */
+        .card.category {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+
+        .card.category::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .card.category::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: -15px;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+        }
+
+        .card .card-label {
+            font-size: 0.7em;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+
+        .card .card-content {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.1em;
+            line-height: 1.3;
+            z-index: 1;
+        }
+
+        .card .card-icon {
+            font-size: 2em;
+            margin-bottom: 8px;
+        }
+
+        .card .card-footer {
+            position: absolute;
+            bottom: 10px;
+            font-size: 0.6em;
+            font-weight: 700;
+            opacity: 0.6;
+            letter-spacing: 1px;
+        }
+
+        /* Challenge Card Styles */
+        .card.challenge {
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            color: white;
+        }
+
+        .card.challenge::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .card.challenge::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            right: -15px;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+        }
+
+        .card .card-description {
+            font-size: 0.7em;
+            font-weight: 600;
+            margin-top: 8px;
+            opacity: 0.9;
+            line-height: 1.4;
+            z-index: 1;
+        }
+
+        /* Color variations for category cards */
+        .card.category.green {
+            background: linear-gradient(135deg, #10b981, #047857);
+        }
+        .card.category.purple {
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+        }
+        .card.category.orange {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+        }
+        .card.category.pink {
+            background: linear-gradient(135deg, #ec4899, #be185d);
+        }
+        .card.category.teal {
+            background: linear-gradient(135deg, #14b8a6, #0d9488);
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            h1, .print-instructions, .section-title {
+                display: none;
+            }
+
+            .card-grid {
+                gap: 8px;
+                padding: 5px;
+            }
+
+            .card {
+                box-shadow: none;
+                border: 2px solid #ccc;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .card-grid {
+                page-break-inside: avoid;
+            }
+
+            .page-break {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>What Else?</h1>
+    <p class="print-instructions">Print this page on cardstock. Cut along the card edges. Tip: Print at 100% scale for standard card size.</p>
+
+    <h2 class="section-title">Category Cards (45)</h2>
+
+    <!-- Category Cards - Page 1 (9 cards) -->
+    <div class="card-grid">
+        <div class="card category">
+            <div class="card-icon">🍕</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Pizza Toppings</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category green">
+            <div class="card-icon">🌍</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Countries in Europe</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category purple">
+            <div class="card-icon">🎬</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Movies with Sequels</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category orange">
+            <div class="card-icon">🐶</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Dog Breeds</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category pink">
+            <div class="card-icon">🎵</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Musical Instruments</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category teal">
+            <div class="card-icon">🏀</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Sports Played with a Ball</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category">
+            <div class="card-icon">🍎</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Types of Fruit</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category green">
+            <div class="card-icon">🚗</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Car Brands</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category purple">
+            <div class="card-icon">📺</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">TV Shows with More Than 5 Seasons</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+    </div>
+
+    <!-- Category Cards - Page 2 (9 cards) -->
+    <div class="card-grid page-break">
+        <div class="card category orange">
+            <div class="card-icon">🦁</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Animals in Africa</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category pink">
+            <div class="card-icon">🎮</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Video Game Characters</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category teal">
+            <div class="card-icon">🍫</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Candy Bars</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category">
+            <div class="card-icon">👔</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Things You Wear</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category green">
+            <div class="card-icon">🏛️</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">U.S. States</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category purple">
+            <div class="card-icon">🎤</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Famous Singers</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category orange">
+            <div class="card-icon">🌮</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Types of Cuisine</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category pink">
+            <div class="card-icon">💼</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Jobs People Have</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category teal">
+            <div class="card-icon">🌊</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Things Found at the Beach</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+    </div>
+
+    <!-- Category Cards - Page 3 (9 cards) -->
+    <div class="card-grid page-break">
+        <div class="card category">
+            <div class="card-icon">📚</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Book Genres</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category green">
+            <div class="card-icon">🧰</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Things in a Toolbox</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category purple">
+            <div class="card-icon">🎄</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Holiday Traditions</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category orange">
+            <div class="card-icon">🦸</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Superheroes</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category pink">
+            <div class="card-icon">🧁</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Desserts</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category teal">
+            <div class="card-icon">✈️</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Things That Fly</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category">
+            <div class="card-icon">🎨</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Shades of Color</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category green">
+            <div class="card-icon">🏋️</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Exercises at the Gym</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category purple">
+            <div class="card-icon">🎃</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Halloween Costumes</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+    </div>
+
+    <!-- Category Cards - Page 4 (9 cards) -->
+    <div class="card-grid page-break">
+        <div class="card category orange">
+            <div class="card-icon">🧪</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Things in a Science Lab</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category pink">
+            <div class="card-icon">🎸</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Rock Bands</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category teal">
+            <div class="card-icon">🐠</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Sea Creatures</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category">
+            <div class="card-icon">☕</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Coffee Drinks</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category green">
+            <div class="card-icon">🏰</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Disney Movies</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category purple">
+            <div class="card-icon">🌶️</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Spices & Seasonings</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category orange">
+            <div class="card-icon">🚌</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Types of Vehicles</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category pink">
+            <div class="card-icon">👟</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Shoe Brands</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category teal">
+            <div class="card-icon">🎯</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Board Games</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+    </div>
+
+    <!-- Category Cards - Page 5 (9 cards) -->
+    <div class="card-grid page-break">
+        <div class="card category">
+            <div class="card-icon">🌸</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Types of Flowers</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category green">
+            <div class="card-icon">📱</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Phone Apps Everyone Has</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category purple">
+            <div class="card-icon">🧀</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Types of Cheese</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category orange">
+            <div class="card-icon">🎭</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Emotions & Feelings</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category pink">
+            <div class="card-icon">🏖️</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Vacation Destinations</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category teal">
+            <div class="card-icon">🦴</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Bones in the Body</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category">
+            <div class="card-icon">🎪</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Things at a Circus</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category green">
+            <div class="card-icon">🍝</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Pasta Shapes</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card category purple">
+            <div class="card-icon">⚡</div>
+            <div class="card-label">Category</div>
+            <div class="card-content">Things That Are Yellow</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+    </div>
+
+    <!-- Challenge Cards Section -->
+    <h2 class="section-title challenge page-break">Challenge Cards (15)</h2>
+
+    <!-- Challenge Cards - Page 1 (9 cards) -->
+    <div class="card-grid">
+        <div class="card challenge">
+            <div class="card-icon">⚡</div>
+            <div class="card-label">Challenge</div>
+            <div class="card-content">Speed Round!</div>
+            <div class="card-description">Only 3 seconds per answer!</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card challenge">
+            <div class="card-icon">⚡</div>
+            <div class="card-label">Challenge</div>
+            <div class="card-content">Speed Round!</div>
+            <div class="card-description">Only 3 seconds per answer!</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card challenge">
+            <div class="card-icon">🔄</div>
+            <div class="card-label">Challenge</div>
+            <div class="card-content">Reverse!</div>
+            <div class="card-description">Play goes counter-clockwise this round.</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card challenge">
+            <div class="card-icon">🔄</div>
+            <div class="card-label">Challenge</div>
+            <div class="card-content">Reverse!</div>
+            <div class="card-description">Play goes counter-clockwise this round.</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card challenge">
+            <div class="card-icon">✌️</div>
+            <div class="card-label">Challenge</div>
+            <div class="card-content">Double Up!</div>
+            <div class="card-description">Name TWO things on each turn.</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card challenge">
+            <div class="card-icon">✌️</div>
+            <div class="card-label">Challenge</div>
+            <div class="card-content">Double Up!</div>
+            <div class="card-description">Name TWO things on each turn.</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card challenge">
+            <div class="card-icon">🔤</div>
+            <div class="card-label">Challenge</div>
+            <div class="card-content">Alphabetical!</div>
+            <div class="card-description">Answers must go in A-B-C order.</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card challenge">
+            <div class="card-icon">🔤</div>
+            <div class="card-label">Challenge</div>
+            <div class="card-content">Alphabetical!</div>
+            <div class="card-description">Answers must go in A-B-C order.</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card challenge">
+            <div class="card-icon">😶</div>
+            <div class="card-label">Challenge</div>
+            <div class="card-content">Silent Round!</div>
+            <div class="card-description">Write answers down. Reveal at the same time. Duplicates are out!</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+    </div>
+
+    <!-- Challenge Cards - Page 2 (6 cards) -->
+    <div class="card-grid page-break">
+        <div class="card challenge">
+            <div class="card-icon">🏴‍☠️</div>
+            <div class="card-label">Challenge</div>
+            <div class="card-content">Steal!</div>
+            <div class="card-description">If you're out, challenge someone to a 1v1 speed round to steal back in!</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card challenge">
+            <div class="card-icon">🏴‍☠️</div>
+            <div class="card-label">Challenge</div>
+            <div class="card-content">Steal!</div>
+            <div class="card-description">If you're out, challenge someone to a 1v1 speed round to steal back in!</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card challenge">
+            <div class="card-icon">⭐</div>
+            <div class="card-label">Challenge</div>
+            <div class="card-content">Double Points!</div>
+            <div class="card-description">Winner of this round gets 2 points!</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card challenge">
+            <div class="card-icon">⭐</div>
+            <div class="card-label">Challenge</div>
+            <div class="card-content">Double Points!</div>
+            <div class="card-description">Winner of this round gets 2 points!</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card challenge">
+            <div class="card-icon">✅</div>
+            <div class="card-label">Challenge</div>
+            <div class="card-content">No Effect</div>
+            <div class="card-description">Lucky you! Play this round normally.</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+        <div class="card challenge">
+            <div class="card-icon">✅</div>
+            <div class="card-label">Challenge</div>
+            <div class="card-content">No Effect</div>
+            <div class="card-description">Lucky you! Play this round normally.</div>
+            <div class="card-footer">WHAT ELSE?</div>
+        </div>
+    </div>
+
+</body>
+</html>
